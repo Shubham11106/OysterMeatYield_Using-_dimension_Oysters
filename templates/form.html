@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enter Oyster Measurements</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; color: #17313a; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: .65rem; margin-top: .25rem; font: inherit; }
+    button { margin-top: 1.5rem; padding: .75rem 1.2rem; color: white; background: #087e85; border: 0; border-radius: .4rem; cursor: pointer; }
+    .error { color: #9d2020; }
+    .hint { font-size: .9rem; color: #4a626a; }
+  </style>
+</head>
+<body>
+  <h1>Enter oyster measurements</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('predict') }}">
+    <label for="weight_g">Total weight (g)</label>
+    <input id="weight_g" name="weight_g" type="number" step="any" min="0.001" required value="{{ (values or {}).get('weight_g', '') }}">
+
+    <label for="length_cm">Length (cm)</label>
+    <input id="length_cm" name="length_cm" type="text" required value="{{ (values or {}).get('length_cm', '') }}">
+    <div class="hint">A single number or a value such as 6.728 (6.873).</div>
+
+    <label for="width_cm">Width (cm)</label>
+    <input id="width_cm" name="width_cm" type="number" step="any" min="0.001" required value="{{ (values or {}).get('width_cm', '') }}">
+
+    <label for="height_cm">Height (cm)</label>
+    <input id="height_cm" name="height_cm" type="number" step="any" min="0.001" required value="{{ (values or {}).get('height_cm', '') }}">
+    <button type="submit">Predict meat weight</button>
+  </form>
+</body>
+</html>

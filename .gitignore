@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/
+checkpoints/
+outputs/
+artifacts/*
+!artifacts/model.joblib
+!artifacts/preprocessor.joblib
+!artifacts/metrics.json
+logs/
+Oyster Big_Data_fazil.csv
+oyster_data_analysis.ipynb

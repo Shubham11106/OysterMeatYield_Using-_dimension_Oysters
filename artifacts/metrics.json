@@ -1,0 +1,57 @@
+{
+  "selected_model": "SVR",
+  "cv_mae_grams": 5.120223095754619,
+  "test_mae_grams": 4.960589571987433,
+  "test_r2": 0.41067823692845373,
+  "train_rows": 40,
+  "test_rows": 11,
+  "feature_columns": [
+    "Weight(g)",
+    "Length(cm)",
+    "Width(cm)",
+    "Height(cm)"
+  ],
+  "target_column": "Meat_Weight(g)",
+  "sklearn_version": "1.9.1",
+  "comparison": [
+    {
+      "model": "SVR",
+      "cv_mae_grams": 5.120223095754619,
+      "cv_mae_fold_sd": 2.9637529411476398,
+      "best_params": {
+        "model__C": 10,
+        "model__epsilon": 0.1,
+        "model__gamma": "scale"
+      }
+    },
+    {
+      "model": "Random Forest",
+      "cv_mae_grams": 5.598608705853176,
+      "cv_mae_fold_sd": 2.149569258012901,
+      "best_params": {
+        "model__max_depth": 6,
+        "model__min_samples_leaf": 2
+      }
+    },
+    {
+      "model": "Ridge",
+      "cv_mae_grams": 5.927357745086793,
+      "cv_mae_fold_sd": 2.753444032373793,
+      "best_params": {
+        "model__alpha": 10
+      }
+    },
+    {
+      "model": "Linear Regression",
+      "cv_mae_grams": 6.184791985667049,
+      "cv_mae_fold_sd": 2.2528458033026326,
+      "best_params": {}
+    },
+    {
+      "model": "Baseline (median)",
+      "cv_mae_grams": 10.30075,
+      "cv_mae_fold_sd": 4.367802407962155,
+      "best_params": {}
+    }
+  ]
+}
